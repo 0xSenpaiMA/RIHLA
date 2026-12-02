@@ -1,0 +1,13 @@
+<article class="ride-card">
+    <div class="ride-date">{{ ride.departureAt|date('D d M · H:i', 'Africa/Casablanca') }}</div>
+    <div class="ride-path">
+        <div class="path-point"><span class="path-dot"></span><strong>{{ ride.stops|first.city.name }}</strong></div>
+        <div class="path-line"><span>{{ ride.stops|length }} étapes</span></div>
+        <div class="path-point"><span class="path-dot path-dot-end"></span><strong>{{ ride.stops|last.city.name }}</strong></div>
+    </div>
+    <div class="ride-card-bottom">
+        <span class="muted">{{ ride.driver.fullName }} · {{ ride.vehicle.label }}</span>
+        <strong class="price">{{ ride.pricePerKm|number_format(2, ',', ' ') }} <small>MAD/km</small></strong>
+    </div>
+    <a class="card-link" href="{{ path('app_ride_show', {id: ride.id}) }}" aria-label="Voir le trajet"></a>
+</article>

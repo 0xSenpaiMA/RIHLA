@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>{% block title %}Rihla — Covoiturage marocain{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-wrap">
+        <a class="brand" href="{{ path('app_home') }}"><span class="brand-mark">r</span> rihla<span class="brand-dot">.</span></a>
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="{{ path('app_rides') }}">Trouver un trajet</a>
+            {% if app.user %}
+                <a href="{{ path('app_ride_create') }}">Publier</a>
+                <a href="{{ path('app_dashboard') }}">Mon espace</a>
+                <a class="nav-cta nav-quiet" href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <a href="{{ path('app_login') }}">Connexion</a>
+                <a class="nav-cta" href="{{ path('app_register') }}">Créer un compte <span>↗</span></a>
+            {% endif %}
+        </nav>
+        <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+</header>
+<main>
+    <div class="container flash-stack">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label == 'error' ? 'error' : 'success' }}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+    {% block body %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <div class="container footer-row">
+        <a class="brand brand-light" href="{{ path('app_home') }}"><span class="brand-mark">r</span> rihla<span class="brand-dot">.</span></a>
+        <p>Les routes marocaines, autrement.</p>
+        <span>© {{ "now"|date("Y") }} Rihla · Paiement simulé</span>
+    </div>
+</footer>
+<script src="{{ asset('scripts/app.js') }}" defer></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+{% block title %}Profil de {{ profile.fullName }} — Rihla{% endblock %}
+{% block body %}
+<section class="page-hero profile-hero"><div class="container profile-head"><span class="profile-avatar profile-avatar-large">{{ profile.fullName|first|upper }}</span><div><div class="eyebrow">MEMBRE RIHLA DEPUIS {{ profile.createdAt|date('Y') }}</div><h1>{{ profile.fullName }}</h1><p>{% if average is not null %}<span class="review-stars">★</span> {{ average|number_format(1, ',', ' ') }}/5 · {{ reviews|length }} avis{% else %}Pas encore d'avis{% endif %}</p></div></div></section>
+<section class="section container profile-reviews"><div class="section-heading"><div><div class="eyebrow">ILS ONT VOYAGÉ ENSEMBLE</div><h2>Avis reçus</h2></div></div>
+    {% if reviews %}<div class="review-list">{% for review in reviews %}<article class="detail-card review-row"><span class="review-stars">{% for star in 1..5 %}{{ star <= review.rating ? '★' : '☆' }}{% endfor %}</span><strong>{{ review.author.fullName }}</strong><span class="muted"> · {{ review.createdAt|date('d/m/Y') }}</span><p>{{ review.comment }}</p><small class="muted">Trajet {{ review.ride.stops|first.city.name }} → {{ review.ride.stops|last.city.name }}</small></article>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">♡</span><h3>Les premiers avis arrivent bientôt.</h3></div>{% endif %}
+</section>
+{% endblock %}

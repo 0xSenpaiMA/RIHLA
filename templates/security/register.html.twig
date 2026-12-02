@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Créer un compte — Rihla{% endblock %}
+{% block body %}
+<section class="auth-section container">
+    <div class="auth-aside"><div class="eyebrow eyebrow-light">BIENVENUE DANS L'AVENTURE</div><h1>La route est<br>à vous.</h1><p>Conducteur ou passager : un seul compte pour voyager à votre façon.</p><div class="auth-decoration">✳</div></div>
+    <div class="auth-card"><span class="auth-kicker">ON FAIT CONNAISSANCE</span><h2>Créer un compte</h2><p class="muted">Quelques infos et vous voilà prêt à partir.</p>
+        {% for error in errors %}<div class="alert alert-error">{{ error }}</div>{% endfor %}
+        <form method="post" class="form-stack">
+            <input type="hidden" name="_token" value="{{ csrf_token('register') }}">
+            <label>Nom complet<input name="fullName" value="{{ values.fullName|default('') }}" maxlength="120" autocomplete="name" required></label>
+            <label>Adresse e-mail<input type="email" name="email" value="{{ values.email|default('') }}" maxlength="180" autocomplete="email" required></label>
+            <label>Mot de passe <small>10 caractères minimum</small><input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+            <button class="button button-primary button-wide" type="submit">Créer mon compte <span>→</span></button>
+        </form>
+        <p class="auth-switch">Déjà membre ? <a href="{{ path('app_login') }}">Connectez-vous</a></p>
+    </div>
+</section>
+{% endblock %}

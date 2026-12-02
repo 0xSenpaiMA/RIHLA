@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon espace — Rihla{% endblock %}
+{% block body %}
+<section class="dashboard-head"><div class="container dashboard-head-row"><div><div class="eyebrow">RAVI DE VOUS REVOIR</div><h1>Salam, {{ app.user.fullName|split(' ')|first }} <span>✦</span></h1><p>Votre prochain voyage commence ici.</p></div><a class="button button-primary" href="{{ path('app_ride_create') }}">Publier un trajet <span>→</span></a></div></section>
+<section class="container dashboard-content">
+    <div class="dashboard-grid">
+        <div class="dashboard-main">
+            <section class="dashboard-section"><div class="section-heading"><div><div class="eyebrow">VOTRE CÔTÉ CONDUCTEUR</div><h2>Mes trajets</h2></div><a class="text-link" href="{{ path('app_ride_create') }}">+ Nouveau trajet</a></div>
+                {% if rides %}<div class="dashboard-list">{% for ride in rides %}<div class="dashboard-row"><div class="dashboard-row-icon">↗</div><div class="dashboard-row-main"><a href="{{ path('app_ride_show', {id: ride.id}) }}"><strong>{{ ride.stops|first.city.name }} → {{ ride.stops|last.city.name }}</strong></a><small>{{ ride.departureAt|date('d/m/Y · H:i', 'Africa/Casablanca') }} · {{ ride.status == 'open' ? 'Ouvert' : (ride.status == 'completed' ? 'Terminé' : 'Annulé') }}</small></div><span class="row-price">{{ ride.pricePerKm|number_format(2, ',', ' ') }} MAD/km</span></div>{% endfor %}</div>
+                {% else %}<div class="compact-empty">Vous n'avez pas encore publié de trajet. <a href="{{ path('app_ride_create') }}">Faire le premier →</a></div>{% endif %}
+            </section>
+            <section class="dashboard-section"><div class="section-heading"><div><div class="eyebrow">VOTRE CÔTÉ PASSAGER</div><h2>Mes réservations</h2></div></div>
+                {% if bookings %}<div class="dashboard-list">{% for booking in bookings %}<div class="dashboard-row"><div class="dashboard-row-icon icon-warm">⌖</div><div class="dashboard-row-main"><a href="{{ path('app_ride_show', {id: booking.ride.id}) }}"><strong>{{ booking.startStop.city.name }} → {{ booking.endStop.city.name }}</strong></a><small>{{ booking.ride.departureAt|date('d/m/Y · H:i', 'Africa/Casablanca') }} · {{ booking.seats }} place(s) · {{ booking.status == 'confirmed' ? 'Confirmée' : 'Annulée' }}</small></div><span class="row-price">{{ booking.totalPrice|number_format(2, ',', ' ') }} MAD</span>
+                    {% if booking.status == 'confirmed' and booking.startStop.arrivalAt > date('+24 hours') %}<form method="post" action="{{ path('app_booking_cancel', {id: booking.id}) }}" onsubmit="return confirm('Annuler cette réservation ?')"><input type="hidden" name="_token" value="{{ csrf_token('cancel_booking_' ~ booking.id) }}"><button class="inline-danger" type="submit">Annuler</button></form>{% endif %}
+                </div>{% endfor %}</div>{% else %}<div class="compact-empty">Aucune réservation pour le moment. <a href="{{ path('app_rides') }}">Chercher un trajet →</a></div>{% endif %}
+            </section>
+            <section class="dashboard-section"><div class="section-heading"><div><div class="eyebrow">VOYAGEURS À BORD</div><h2>Passagers de mes trajets</h2></div></div>
+                {% if driverBookings %}<div class="dashboard-list">{% for booking in driverBookings %}<div class="dashboard-row"><div class="passenger-avatar">{{ booking.passenger.fullName|first|upper }}</div><div class="dashboard-row-main"><a href="{{ path('app_profile', {id: booking.passenger.id}) }}"><strong>{{ booking.passenger.fullName }}</strong></a><small><a href="{{ path('app_ride_show', {id: booking.ride.id}) }}">{{ booking.ride.stops|first.city.name }} → {{ booking.ride.stops|last.city.name }}</a> · {{ booking.startStop.city.name }} → {{ booking.endStop.city.name }}</small></div><span class="muted">{{ booking.status == 'confirmed' ? 'Confirmé' : 'Annulé' }}</span></div>{% endfor %}</div>{% else %}<div class="compact-empty">Vos passagers apparaîtront ici.</div>{% endif %}
+            </section>
+        </div>
+        <aside class="dashboard-side">
+            <div class="side-card profile-mini"><span class="profile-avatar">{{ app.user.fullName|first|upper }}</span><div><h3>{{ app.user.fullName }}</h3><a href="{{ path('app_profile', {id: app.user.id}) }}">Voir mon profil public →</a></div><p>Membre depuis {{ app.user.createdAt|date('F Y', 'Africa/Casablanca') }}</p></div>
+            <div class="side-card"><div class="side-card-heading"><div><div class="eyebrow">VOTRE GARAGE</div><h3>Mes véhicules</h3></div><span>🚘</span></div>
+                {% for vehicle in vehicles %}<div class="vehicle-mini"><b>{{ vehicle.label }}</b><small>{{ vehicle.plateNumber }} · {{ vehicle.seats }} places</small></div>{% else %}<p class="muted side-help">Ajoutez un véhicule pour publier des trajets.</p>{% endfor %}
+                <form method="post" action="{{ path('app_vehicle_create') }}" class="vehicle-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('new_vehicle') }}">
+                    <div class="two-fields"><label>Marque<input name="make" placeholder="Dacia" maxlength="80" required></label><label>Modèle<input name="model" placeholder="Logan" maxlength="80" required></label></div>
+                    <div class="two-fields"><label>Couleur<input name="color" placeholder="Gris" maxlength="20" required></label><label>Immatriculation<input name="plateNumber" placeholder="12345-A-6" maxlength="20" required></label></div>
+                    <label>Places disponibles<input type="number" name="seats" min="1" max="8" value="3" required></label>
+                    <button class="button button-outline button-wide" type="submit">+ Ajouter un véhicule</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

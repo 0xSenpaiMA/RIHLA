@@ -1,0 +1,11 @@
+/vendor/
+/var/
+/.env
+/.env.*
+!/.env.example
+/md/
+/pdf/
+/phpunit.xml
+.phpunit.cache/
+.idea/
+.vscode/

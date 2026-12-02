@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}Publier un trajet — Rihla{% endblock %}
+{% block body %}
+<section class="form-page container">
+    <div class="form-intro"><div class="eyebrow">CONDUCTEUR, À VOUS DE JOUER</div><h1>Partagez votre route.</h1><p>Ajoutez vos étapes dans l'ordre. OSRM calcule le prix suggéré à partir de la distance routière réelle.</p><div class="notice"><b>Comment le prix est calculé</b><span>Tarif au kilomètre × distance réelle de chaque portion × nombre de places réservées.</span></div></div>
+    <div class="form-card">
+        {% if not vehicles %}<div class="alert alert-error">Ajoutez d'abord un véhicule dans <a href="{{ path('app_dashboard') }}">votre espace conducteur</a>.</div>{% endif %}
+        <form method="post" class="form-stack">
+            <input type="hidden" name="_token" value="{{ csrf_token('new_ride') }}">
+            <label>Véhicule<select name="vehicle" required {% if not vehicles %}disabled{% endif %}><option value="">Choisir un véhicule</option>{% for vehicle in vehicles %}<option value="{{ vehicle.id }}">{{ vehicle.label }} · {{ vehicle.seats }} places</option>{% endfor %}</select></label>
+            <label>Étapes <small>Villes marocaines dans l'ordre, séparées par une virgule. 2 à 8 étapes. Une ville nouvelle sera géocodée.</small><input name="stops" list="city-list" placeholder="Agadir, Taroudant, Marrakech" required></label>
+            <datalist id="city-list">{% for city in cities %}<option value="{{ city.name }}">{% endfor %}</datalist>
+            <label>Date et heure de départ<input type="datetime-local" name="departureAt" min="{{ 'now'|date('Y-m-d\\TH:i') }}" required></label>
+            <label>Tarif conducteur <small>MAD par kilomètre et par place</small><div class="input-suffix"><input name="pricePerKm" type="number" min="0.10" max="100" step="0.05" value="0.80" required><span>MAD/km</span></div></label>
+            <div class="map-note">Les distances sont calculées avec OSRM (OpenStreetMap). Une connexion Internet est nécessaire pour publier un itinéraire.</div>
+            <button class="button button-primary button-wide" type="submit" {% if not vehicles %}disabled{% endif %}>Calculer et publier <span>→</span></button>
+        </form>
+    </div>
+</section>
+{% endblock %}

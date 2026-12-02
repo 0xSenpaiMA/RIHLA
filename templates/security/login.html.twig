@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — Rihla{% endblock %}
+{% block body %}
+<section class="auth-section container">
+    <div class="auth-aside"><div class="eyebrow eyebrow-light">HEUREUX DE VOUS REVOIR</div><h1>On reprend<br>la route ?</h1><p>Connectez-vous pour gérer vos trajets et retrouver votre communauté.</p><div class="auth-decoration">✳</div></div>
+    <div class="auth-card"><span class="auth-kicker">VOTRE ESPACE</span><h2>Connexion</h2><p class="muted">Entrez vos identifiants pour continuer.</p>
+        {% if error %}<div class="alert alert-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}
+        <form method="post" class="form-stack">
+            <label>Adresse e-mail<input type="email" name="_username" value="{{ last_username }}" autocomplete="email" required autofocus></label>
+            <label>Mot de passe<input type="password" name="_password" autocomplete="current-password" required></label>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button class="button button-primary button-wide" type="submit">Se connecter <span>→</span></button>
+        </form>
+        <p class="auth-switch">Pas encore de compte ? <a href="{{ path('app_register') }}">Inscrivez-vous</a></p>
+    </div>
+</section>
+{% endblock %}

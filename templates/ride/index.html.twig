@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}Trouver un trajet — Rihla{% endblock %}
+{% block body %}
+<section class="page-hero"><div class="container"><div class="eyebrow">À VOUS DE CHOISIR LA ROUTE</div><h1>Trouvez votre prochain trajet.</h1><p>Un bout de route ou tout le chemin, à vous de voir.</p>
+    <form class="filters-panel" method="get">
+        <label><small>DÉPART</small><input name="depart" value="{{ filters.depart }}" placeholder="Ex. Agadir"></label>
+        <label><small>ARRIVÉE</small><input name="arrivee" value="{{ filters.arrivee }}" placeholder="Ex. Marrakech"></label>
+        <label><small>DATE</small><input type="date" name="date" value="{{ filters.date }}"></label>
+        <button class="button button-primary" type="submit">Chercher <span>→</span></button>
+    </form>
+</div></section>
+<section class="section container">
+    <div class="section-heading"><div><div class="eyebrow">LES TRAJETS DISPONIBLES</div><h2>{{ rides|length }} trajet{{ rides|length > 1 ? 's' : '' }} trouvé{{ rides|length > 1 ? 's' : '' }}</h2></div>{% if app.user %}<a class="text-link" href="{{ path('app_ride_create') }}">Publier un trajet <span>→</span></a>{% endif %}</div>
+    {% if rides %}<div class="ride-grid">{% for ride in rides %}{% include '_ride_card.html.twig' with {ride: ride} %}{% endfor %}</div>
+    {% else %}<div class="empty-state"><span class="empty-icon">⌖</span><h3>Aucun trajet sur cette route, pour l'instant.</h3><p>Essayez une autre ville ou date — les bons plans sont toujours en mouvement.</p><a class="button button-outline" href="{{ path('app_rides') }}">Voir tous les trajets</a></div>{% endif %}
+</section>
+{% endblock %}

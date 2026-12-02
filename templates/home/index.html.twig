@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Rihla — Partagez la route au Maroc{% endblock %}
+{% block body %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> LE COVOITURAGE, VERSION MAROC</div>
+            <h1>La route est plus belle <span>à plusieurs.</span></h1>
+            <p class="hero-subtitle">Rejoignez des conducteurs de confiance, partagez les frais et découvrez le Maroc autrement.</p>
+            <form class="search-panel" action="{{ path('app_rides') }}" method="get">
+                <label class="search-field"><span class="field-icon">⌖</span><span><small>DE</small><input name="depart" placeholder="Ville de départ"></span></label>
+                <span class="search-separator"></span>
+                <label class="search-field"><span class="field-icon">◎</span><span><small>VERS</small><input name="arrivee" placeholder="Ville d'arrivée"></span></label>
+                <label class="search-field date-field"><span class="field-icon">▦</span><span><small>QUAND</small><input type="date" name="date" min="{{ 'now'|date('Y-m-d') }}"></span></label>
+                <button class="button button-primary search-button" type="submit">Rechercher <span>→</span></button>
+            </form>
+            <div class="hero-proof"><span class="avatar-stack"><i>Y</i><i>A</i><i>M</i></span><span><strong>La communauté grandit.</strong> Faites partie du voyage.</span></div>
+        </div>
+        <div class="hero-art">
+            <div class="art-sun"></div><div class="art-route"><span></span><span></span><span></span></div>
+            <div class="art-card art-card-top"><span class="art-card-icon">✦</span><span><b>Des trajets qui rapprochent</b><small>Une place, mille rencontres.</small></span></div>
+            <div class="art-car"><span class="car-window"></span><span class="car-wheel wheel-a"></span><span class="car-wheel wheel-b"></span><span class="car-light"></span></div>
+            <div class="art-city"><div class="city-hill"></div><div class="city-building building-a"></div><div class="city-building building-b"></div><div class="city-building building-c"></div><div class="city-palm">♣</div></div>
+            <div class="art-card art-card-bottom"><span class="mini-check">✓</span><span><b>Agadir → Marrakech</b><small>Un trajet, plusieurs étapes</small></span></div>
+            <span class="art-label">تْسَافَرْ بِالْمَعْقُول</span>
+        </div>
+    </div>
+</section>
+<section class="benefits">
+    <div class="container benefits-row">
+        <div><span class="benefit-icon">↗</span><span><b>Des prix justes</b><small>Chaque portion, son prix.</small></span></div>
+        <div><span class="benefit-icon">⌖</span><span><b>Des étapes flexibles</b><small>Montez et descendez en route.</small></span></div>
+        <div><span class="benefit-icon">♡</span><span><b>Une communauté fiable</b><small>Profils et avis vérifiés.</small></span></div>
+    </div>
+</section>
+<section class="section container">
+    <div class="section-heading"><div><div class="eyebrow">BIENTÔT SUR LA ROUTE</div><h2>Quelques trajets à découvrir</h2></div><a class="text-link" href="{{ path('app_rides') }}">Tous les trajets <span>→</span></a></div>
+    {% if rides %}
+        <div class="ride-grid">{% for ride in rides %}{% include '_ride_card.html.twig' with {ride: ride} %}{% endfor %}</div>
+    {% else %}
+        <div class="empty-state"><span class="empty-icon">↗</span><h3>La route vous attend.</h3><p>Les premiers conducteurs publient bientôt leurs trajets.</p><a class="button button-outline" href="{{ path('app_register') }}">Rejoindre Rihla</a></div>
+    {% endif %}
+</section>
+<section class="bottom-cta"><div class="container bottom-cta-inner"><div><div class="eyebrow eyebrow-light">VOTRE PROCHAINE AVENTURE</div><h2>Vous avez une place libre ?</h2><p>Partagez votre trajet. La route vous coûtera moins cher.</p></div><a class="button button-light" href="{{ app.user ? path('app_ride_create') : path('app_register') }}">Proposer un trajet <span>→</span></a></div></section>
+{% endblock %}
